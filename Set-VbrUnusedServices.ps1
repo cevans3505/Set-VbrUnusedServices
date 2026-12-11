@@ -545,7 +545,7 @@ $verdictText = @{
 }
 
 $form = New-Object System.Windows.Forms.Form
-$form.Text = "Veeam services from KB4848 - $env:COMPUTERNAME"
+$form.Text = 'Veeam services from KB4848'
 $form.Size = New-Object System.Drawing.Size(1250, 720)
 $form.StartPosition = 'CenterScreen'
 $form.Font = New-Object System.Drawing.Font('Segoe UI', 9)
@@ -554,6 +554,8 @@ $top = New-Object System.Windows.Forms.FlowLayoutPanel
 $top.Dock = 'Top'
 $top.AutoSize = $true
 $top.FlowDirection = 'TopDown'
+# One column only: with wrapping on, a long description pushed the link into a second column.
+$top.WrapContents = $false
 $top.Padding = New-Object System.Windows.Forms.Padding(8)
 $form.Controls.Add($top)
 
@@ -822,6 +824,16 @@ $themeBox.Add_SelectedIndexChanged({ Set-Theme ([string]$themeBox.SelectedItem) 
 Set-Theme ([string]$themeBox.SelectedItem)
 
 $form.Add_HandleCreated({ Set-Theme ([string]$themeBox.SelectedItem) })
+# Wrap the header text to the window width, so it reflows when the window is resized.
+function Update-HeaderWidth {
+    $w = [int][Math]::Max(300, $form.ClientSize.Width - $top.Padding.Horizontal - 8)
+    $size = New-Object System.Drawing.Size -ArgumentList $w, 0
+    $intro.MaximumSize = $size
+    foreach ($l in $banners) { $l.MaximumSize = $size }
+}
+$form.Add_Resize({ Update-HeaderWidth })
+Update-HeaderWidth
+
 $form.Add_Shown({ Update-Summary; $grid.ClearSelection() })
 [void]$form.ShowDialog()
 #endregion

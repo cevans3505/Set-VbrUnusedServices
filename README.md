@@ -9,6 +9,8 @@ KubeVirt and others) and several optional features (CDP, Cloud Connect, DataAI C
 Platform, telemetry). In 13.2 they all start automatically, whether you use them or not.
 On a typical server that is about 1 GB of memory.
 
+![The Set-VbrUnusedServices window in dark mode, listing KB4848 services with their status, startup type, default, memory use, config DB evidence and recommendation](docs/screenshot.png)
+
 ## What it does
 
 - Reads the VBR configuration database (SQL Server or PostgreSQL, read-only queries) and
